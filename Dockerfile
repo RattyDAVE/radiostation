@@ -159,9 +159,16 @@ RUN chown -R radio:radio \
 # Network Ports
 # ============================================================
 
+# Icecast Port
 EXPOSE 8000
+
+# Shoutcast Port
 EXPOSE 8001
+
+# Live Input Port
 EXPOSE 8003
+
+# Test Input Port
 EXPOSE 8004
 
 # ============================================================
