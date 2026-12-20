@@ -23,17 +23,7 @@ end
 
 
 # ==========================================
-# AUTOMATIC CUE DETECTION
-# ==========================================
-
-# Analyse tracks to determine suitable
-# starting, ending and fade points.
-
-enable_autocue_metadata()
-
-
-# ==========================================
-# LIVE DJ INPUT
+# LIVE DJ / EXTERNAL MIXING ENGINE
 # ==========================================
 
 live=input.harbor(
@@ -45,10 +35,8 @@ live=input.harbor(
 
 
 # ==========================================
-# AUTOMATED MUSIC PLAYLIST
+# AUTOMATED HOUSE MUSIC PLAYLIST
 # ==========================================
-
-# Randomised playlist
 
 files=playlist(
   mode="randomize",
@@ -59,14 +47,30 @@ files=playlist(
 
 
 # ==========================================
-# SMART CROSSFADE
+# HOUSE MUSIC CROSSFADE
 # ==========================================
 
-# Crossfade between tracks.
-# Autocue metadata can influence the
-# transition points and fade behaviour.
+# 16-second transition window
+# 12-second fade-in
+# 12-second fade-out
+#
+# This is timed crossfading, not
+# automatic BPM or beat synchronisation.
 
-files=crossfade(files)
+def house_transition(a,b)
+  cross.simple(
+    fade_in=12.,
+    fade_out=12.,
+    a.source,
+    b.source
+  )
+end
+
+files=cross(
+  duration=16.,
+  house_transition,
+  files
+)
 
 
 # ==========================================
@@ -80,9 +84,11 @@ files=mksafe(files)
 # LIVE DJ PRIORITY
 # ==========================================
 
-# Live DJ takes priority over music.
-# Automated playlist plays when no
-# live DJ is connected.
+# An external DJ mixing engine can
+# connect through the live input.
+#
+# When no live source is connected,
+# Liquidsoap plays its own playlist.
 
 out=fallback(
   track_sensitive=false,
