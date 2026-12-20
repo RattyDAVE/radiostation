@@ -29,7 +29,7 @@
     <fileserve>1</fileserve>
 
     <mount>
-        <mount-name>/stream</mount-name>
+        <mount-name>/radio-320.mp3</mount-name>
         <public>1</public>
     </mount>
 
