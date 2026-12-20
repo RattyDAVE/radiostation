@@ -30,6 +30,8 @@ copy_if_missing() {
     if [ ! -f "$destination" ]; then
         log "Creating $(basename "$destination") from defaults"
         cp "$source" "$destination"
+    else
+        log "Using existing configuration: $destination"
     fi
 }
 
@@ -77,7 +79,6 @@ validate_music_directory() {
 
     if [ ! -d "$MUSIC_DIR" ]; then
         error "Music directory does not exist"
-
         exit 1
     fi
 
@@ -103,7 +104,6 @@ validate_users_file() {
 
     if [ ! -f "$USER_FILE" ]; then
         error "/config/users.txt not found"
-
         exit 1
     fi
 
@@ -127,6 +127,8 @@ generate_users_file() {
 
     local count=0
     local first=true
+    local user
+    local pass
 
     echo "users = ["
 
@@ -137,7 +139,6 @@ generate_users_file() {
 
         if [[ "$line" != *:* ]]; then
             error "Invalid user entry: $line"
-
             exit 1
         fi
 
@@ -146,13 +147,11 @@ generate_users_file() {
 
         if ! [[ "$user" =~ ^[a-zA-Z0-9._-]{1,64}$ ]]; then
             error "Invalid username: $user"
-
             exit 1
         fi
 
         if [ "${#pass}" -lt 8 ]; then
             error "Password too short for user: $user"
-
             exit 1
         fi
 
@@ -182,22 +181,56 @@ generate_users_file() {
     DJ_COUNT="$count"
 }
 
+# ============================================================
+# Generate Service Configurations
+# ============================================================
+
 generate_configs() {
+
+    log "Generating Icecast configuration"
 
     envsubst \
         < /config/icecast.xml.template \
         > /etc/icecast2/icecast.xml
 
+    log "Icecast configuration generated successfully"
+
+
+    log "Generating SHOUTcast configuration"
+
     envsubst \
         < /config/sc_serv.conf.template \
         > /etc/shoutcast/sc_serv.conf
+
+    log "SHOUTcast configuration generated successfully"
+
+
+    # --------------------------------------------------------
+    # Liquidsoap Configuration
+    # --------------------------------------------------------
+
+    log "Generating Liquidsoap configuration"
+
+    log "Source: /config/radio.liq.template"
+    log "Destination: /etc/liquidsoap/radio.liq"
 
     envsubst \
         < /config/radio.liq.template \
         > /etc/liquidsoap/radio.liq
 
+    log "Liquidsoap configuration generated successfully"
+
+
+    # --------------------------------------------------------
+    # DJ Authentication
+    # --------------------------------------------------------
+
+    log "Generating Liquidsoap DJ authentication"
+
     generate_users_file \
         > /etc/liquidsoap/users.liq
+
+    log "Liquidsoap DJ authentication generated successfully"
 }
 
 # ============================================================
@@ -210,6 +243,8 @@ validate_liquidsoap_config() {
 
     liquidsoap --check \
         /etc/liquidsoap/radio.liq
+
+    log "Liquidsoap configuration validation successful"
 }
 
 # ============================================================
@@ -249,6 +284,12 @@ EOF
 # Main
 # ============================================================
 
+log "Starting Internet Radio Server"
+
+# ------------------------------------------------------------
+# Initialise configuration files
+# ------------------------------------------------------------
+
 copy_if_missing \
     /defaults/icecast.xml.template \
     /config/icecast.xml.template
@@ -265,6 +306,13 @@ copy_if_missing \
     /defaults/users.txt \
     /config/users.txt
 
+
+# ------------------------------------------------------------
+# Validate environment
+# ------------------------------------------------------------
+
+log "Validating environment variables"
+
 validate_required_vars
 
 validate_password \
@@ -279,11 +327,31 @@ validate_users_file
 
 validate_music_directory
 
+
+# ------------------------------------------------------------
+# Generate configurations
+# ------------------------------------------------------------
+
 generate_configs
+
+
+# ------------------------------------------------------------
+# Validate Liquidsoap
+# ------------------------------------------------------------
 
 validate_liquidsoap_config
 
+
+# ------------------------------------------------------------
+# Display startup summary
+# ------------------------------------------------------------
+
 show_summary
+
+
+# ------------------------------------------------------------
+# Start Supervisor
+# ------------------------------------------------------------
 
 log "Starting Supervisor"
 
