@@ -44,6 +44,16 @@
         <option name="timeout" value="15" />
     </yp-directory>
 
+    <directory>
+        <yp-url-timeout>15</yp-url-timeout>
+        <yp-url>http://icecast-yp.internet-radio.com</yp-url>
+    </directory>
+
+    <directory>
+        <yp-url-timeout>15</yp-url-timeout>
+        <yp-url>http://dir.xiph.org/cgi-bin/yp-cgi</yp-url>
+    </directory>
+
     <paths>
         <basedir>/usr/share/icecast2</basedir>
         <logdir>/var/log/icecast2</logdir>
