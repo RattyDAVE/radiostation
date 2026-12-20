@@ -1,8 +1,16 @@
+# ==========================================
+# STATION INFORMATION
+# ==========================================
+
 name="${STATION_NAME}"
 description="${STATION_DESCRIPTION}"
 genre="${STATION_GENRE}"
 
-# Authentication
+
+# ==========================================
+# AUTHENTICATION
+# ==========================================
+
 %include "/etc/liquidsoap/users.liq"
 
 def auth(login)=
@@ -13,7 +21,21 @@ def auth(login)=
   end
 end
 
-# Live DJ input
+
+# ==========================================
+# AUTOMATIC CUE DETECTION
+# ==========================================
+
+# Analyse tracks to determine suitable
+# starting, ending and fade points.
+
+enable_autocue_metadata()
+
+
+# ==========================================
+# LIVE DJ INPUT
+# ==========================================
+
 live=input.harbor(
   "live",
   icy=true,
@@ -21,7 +43,13 @@ live=input.harbor(
   auth=auth
 )
 
-# Music playlist
+
+# ==========================================
+# AUTOMATED MUSIC PLAYLIST
+# ==========================================
+
+# Randomised playlist
+
 files=playlist(
   mode="randomize",
   reload=1,
@@ -29,19 +57,43 @@ files=playlist(
   "${MUSIC_DIR}"
 )
 
-# Smooth transitions between playlist tracks
+
+# ==========================================
+# SMART CROSSFADE
+# ==========================================
+
+# Crossfade between tracks.
+# Autocue metadata can influence the
+# transition points and fade behaviour.
+
 files=crossfade(files)
 
-# Ensure playlist remains available
+
+# ==========================================
+# PLAYLIST SAFETY
+# ==========================================
+
 files=mksafe(files)
 
-# Live DJ takes priority over playlist
+
+# ==========================================
+# LIVE DJ PRIORITY
+# ==========================================
+
+# Live DJ takes priority over music.
+# Automated playlist plays when no
+# live DJ is connected.
+
 out=fallback(
   track_sensitive=false,
   [live,files]
 )
 
-# Icecast 128kbps
+
+# ==========================================
+# ICECAST 128 KBPS
+# ==========================================
+
 output.icecast(
   %mp3(bitrate=128),
   mount="/radio-128.mp3",
@@ -51,7 +103,11 @@ output.icecast(
   out
 )
 
-# Icecast high quality
+
+# ==========================================
+# ICECAST HIGH QUALITY
+# ==========================================
+
 output.icecast(
   %mp3(bitrate=${BITRATE}),
   mount="/radio-320.mp3",
@@ -61,7 +117,11 @@ output.icecast(
   out
 )
 
-# SHOUTcast
+
+# ==========================================
+# SHOUTCAST
+# ==========================================
+
 output.shoutcast(
   %mp3,
   host="localhost",
