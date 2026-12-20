@@ -29,8 +29,9 @@ RUN apt-get update && \
         icecast2 \
         liquidsoap && \
     apt-get clean && \
+    ln -s /etc/ssl/certs/ca-certificates.crt /usr/local/bin/cacert.pem && \
     rm -rf /var/lib/apt/lists/*
-
+    
 # ============================================================
 # SHOUTcast Installation
 # ============================================================
