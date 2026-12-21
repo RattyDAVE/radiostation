@@ -6,7 +6,7 @@ name="${STATION_NAME}"
 description="${STATION_DESCRIPTION}"
 genre="${STATION_GENRE}"
 
-enable_autocue_metadata()
+#enable_autocue_metadata()
 
 # ==========================================
 # AUTHENTICATION
