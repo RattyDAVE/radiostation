@@ -128,3 +128,27 @@ Change the default values for:
 - RELAY_PW
 
 Restrict DJ ports (8003 and 8004) with a firewall where possible.
+
+
+##Network ports compatible with Cloudflare's proxy
+
+By default, Cloudflare proxies traffic destined for the HTTP/HTTPS ports listed below.
+
+HTTP ports supported by Cloudflare
+
+    80
+    8080
+    8880
+    2052
+    2082
+    2086
+    2095
+
+HTTPS ports supported by Cloudflare
+
+    443
+    2053
+    2083
+    2087
+    2096
+    8443
