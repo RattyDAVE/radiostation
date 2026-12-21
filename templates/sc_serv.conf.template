@@ -5,3 +5,4 @@ streamauthhash=${SHOUTCAST_AUTH_HASH}
 URLFormat=${STATION_URL}
 servername=${STATION_NAME}
 servergenre=${STATION_GENRE}
+publicip=shout.pucknell.co.uk
