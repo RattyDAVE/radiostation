@@ -6,5 +6,5 @@ URLFormat=${STATION_URL}
 servername=${STATION_NAME}
 servergenre=${STATION_GENRE}
 
-publicip=shout.pucknell.co.uk
+publicip=${SHOUTCAST_HOST}
 publicserver=always
