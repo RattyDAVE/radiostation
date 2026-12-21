@@ -1,13 +1,14 @@
 portbase=${SHOUTCAST_PORT}
+
 password=${SOURCE_PW}
 adminpassword=${ADMIN_PW}
-streamauthhash=${SHOUTCAST_AUTH_HASH}
-URLFormat=${STATION_URL}
-servername=${STATION_NAME}
-servergenre=${STATION_GENRE}
 
 streamid_1=1
 streampath_1=/file.mp3
+streamauthhash_1=${SHOUTCAST_AUTH_HASH}
+
+titleformat=${STATION_NAME}
+urlformat=${STATION_URL}
 
 publicip=${SHOUTCAST_HOST}
 publicserver=always
