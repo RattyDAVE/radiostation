@@ -3,6 +3,8 @@ portbase=${SHOUTCAST_PORT}
 password=${SOURCE_PW}
 adminpassword=${ADMIN_PW}
 
+songhistory=100
+
 streamid_1=1
 streampath_1=/file.mp3
 streamauthhash_1=${SHOUTCAST_AUTH_HASH}
