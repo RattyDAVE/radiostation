@@ -192,7 +192,7 @@ Use a plain URL rather than an HTML link. This setting describes the intended di
 3. On the **SHOUTcast D.N.A.S summary** page, select **Server Login** in the top-right corner.
 4. In the login window, enter:
    - **Username:** `admin`
-   - **Password:** Your SHOUTcast server administrator password. If your server is managed through Centova Cast, use the administrator credentials configured for that server; these may differ from your Centova account password.
+   - **Password:** Your SHOUTcast server administrator password (`ADMIN_PW` in the example configuration).
 5. Click **Create Authhash**.
 6. Complete the requested station details.
 7. **Save** and refresh the page.
@@ -288,3 +288,4 @@ docker inspect radiostation
 - The sample domains and email use `example.com`, and local paths are generic placeholders.
 - Restrict access to the live DJ and test ports (`8003` and `8004`) with firewall rules where possible.
 - The original station branding has been replaced with `Example Radio` to keep the example generic; the Docker image name remains unchanged.
+
