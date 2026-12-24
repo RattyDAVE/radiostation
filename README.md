@@ -10,7 +10,8 @@ A Docker-based internet radio platform built around:
 - **Liquidsoap** for playlist automation, stream processing and live DJ takeover via Harbor
 - **SHOUTcast DNAS** for an additional listener output and directory listing
 - **Supervisor** for managing processes inside the container
-- **Log rotation** and **health checks** for ongoing operation
+- **Health checks** for ongoing operation
+- **Log rotation (in progress)**
 
 ### Features
 
@@ -268,7 +269,7 @@ If the result is `null`, no Docker health check is configured for that container
 docker logs -f radiostation
 ```
 
-Application logs may also be written to the mounted `/logs` directory. Log rotation is part of the platform's design; check the deployed configuration for its schedule and retention settings.
+Application logs may also be written to the mounted `/logs` directory. **Log rotation: In progress.** Automatic rotation and retention are not yet documented as operational. Monitor log growth and manage retention manually until this feature is completed.
 
 ## Useful management commands
 
