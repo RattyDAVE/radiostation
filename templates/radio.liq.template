@@ -8,6 +8,7 @@ genre="${STATION_GENRE}"
 
 #enable_autocue_metadata()
 
+
 # ==========================================
 # AUTHENTICATION
 # ==========================================
@@ -44,6 +45,46 @@ files=playlist(
   reload=1,
   reload_mode="rounds",
   "${MUSIC_DIR}"
+)
+
+
+# ==========================================
+# METADATA NORMALISATION
+# ==========================================
+
+# Preserve the original metadata from MP3 files.
+#
+# Expected ID3 tags:
+#
+# artist = Artist name
+# title  = Track title
+# album  = Album name
+# track  = Track number
+#
+# Also provide creator metadata using the
+# artist field.
+#
+# Existing metadata is preserved.
+
+def normalise_metadata(m)
+
+  artist = list.assoc(
+    default="",
+    "artist",
+    m
+  )
+
+  if artist != "" then
+    [("creator",artist)]
+  else
+    []
+  end
+
+end
+
+files=metadata.map(
+  normalise_metadata,
+  files
 )
 
 
@@ -98,6 +139,44 @@ out=fallback(
 
 
 # ==========================================
+# ICECAST METADATA FORMATTING
+# ==========================================
+
+# Format currently playing metadata as:
+#
+# Artist - Track Title
+#
+# If artist is missing, use title.
+# If title is missing, use artist.
+#
+# Original metadata remains unchanged.
+
+def format_icy_song(m)
+
+  artist = list.assoc(
+    default="",
+    "artist",
+    m
+  )
+
+  title = list.assoc(
+    default="",
+    "title",
+    m
+  )
+
+  if artist != "" and title != "" then
+    "#{artist} - #{title}"
+  elsif title != "" then
+    title
+  else
+    artist
+  end
+
+end
+
+
+# ==========================================
 # ICECAST 128 KBPS
 # ==========================================
 
@@ -112,6 +191,8 @@ output.icecast(
   genre="${STATION_GENRE}",
   url="http://${HOSTNAME}:${ICECAST_PORT}",
   public=true,
+  send_icy_metadata=true,
+  icy_song=format_icy_song,
   out
 )
 
@@ -131,6 +212,8 @@ output.icecast(
   genre="${STATION_GENRE}",
   url="http://${HOSTNAME}:${ICECAST_PORT}",
   public=true,
+  send_icy_metadata=true,
+  icy_song=format_icy_song,
   out
 )
 
@@ -154,5 +237,3 @@ output.shoutcast(
   genre=genre,
   out
 )
-
-
