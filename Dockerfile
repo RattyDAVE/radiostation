@@ -1,6 +1,4 @@
-#FROM ubuntu:24.04
-FROM ubuntu:26.04
-
+FROM alpine:edge
 
 LABEL org.opencontainers.image.title="Internet Radio Server"
 LABEL org.opencontainers.image.description="Icecast + Liquidsoap + SHOUTcast"
@@ -10,28 +8,39 @@ LABEL org.opencontainers.image.version="1.0.0"
 # Base Configuration
 # ============================================================
 
-ENV DEBIAN_FRONTEND=noninteractive
+ENV LANG=C.UTF-8
 
 # ============================================================
 # Package Installation
 # ============================================================
 
-RUN apt-get update && \
-    apt-get install -y \
+RUN apk add --no-cache \
+        bash \
         ca-certificates \
         curl \
         wget \
         tar \
-        gettext-base \
+        gettext-envsubst \
         supervisor \
         logrotate \
         ffmpeg \
-        icecast2 \
-        liquidsoap && \
-    apt-get clean && \
-    ln -s /etc/ssl/certs/ca-certificates.crt /usr/local/bin/cacert.pem && \
-    rm -rf /var/lib/apt/lists/*
-    
+        icecast \
+        liquidsoap \
+        gcompat \
+        libstdc++ \
+        procps \
+        shadow \
+        su-exec \
+        && update-ca-certificates
+
+# ============================================================
+# SSL Certificate Compatibility
+# ============================================================
+
+RUN ln -sf \
+    /etc/ssl/certs/ca-certificates.crt \
+    /usr/local/bin/cacert.pem
+
 # ============================================================
 # SHOUTcast Installation
 # ============================================================
@@ -52,12 +61,12 @@ RUN mkdir -p /tmp/shoutcast && \
 # Application User
 # ============================================================
 
-RUN groupadd --system radio && \
-    useradd \
-        --system \
-        --gid radio \
-        --create-home \
-        --home-dir /home/radio \
+RUN addgroup -S radio && \
+    adduser \
+        -S \
+        -D \
+        -h /home/radio \
+        -G radio \
         radio
 
 # ============================================================
@@ -99,8 +108,9 @@ COPY templates/users.txt \
 COPY entrypoint.sh /entrypoint.sh
 
 # IMPORTANT:
-# Replace the Ubuntu default supervisord.conf
-COPY supervisord.conf /etc/supervisor/supervisord.conf
+# Replace the Alpine default supervisord.conf
+
+COPY supervisord.conf /etc/supervisord.conf
 
 COPY logrotate-radio /etc/logrotate.d/radio
 
@@ -163,7 +173,7 @@ RUN chown -R radio:radio \
 # Icecast Port
 EXPOSE 8000
 
-# Shoutcast Port
+# SHOUTcast Port
 EXPOSE 8001
 
 # Live Input Port
@@ -182,18 +192,17 @@ HEALTHCHECK \
     --start-period=60s \
     --retries=3 \
     CMD bash -c '\
-        pgrep icecast2 >/dev/null && \
-        pgrep liquidsoap >/dev/null && \
+        pgrep icecast > /dev/null && \
+        pgrep liquidsoap > /dev/null && \
         curl --fail --silent \
         http://127.0.0.1:${ICECAST_PORT}/status-json.xsl \
-        >/dev/null \
+        > /dev/null \
     ' || exit 1
 
 # ============================================================
 # Runtime
 # ============================================================
 
-# Leave commented for now while testing
 USER radio
 
 STOPSIGNAL SIGTERM
