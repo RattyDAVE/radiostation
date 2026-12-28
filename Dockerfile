@@ -11,6 +11,15 @@ LABEL org.opencontainers.image.version="1.0.0"
 ENV LANG=C.UTF-8
 
 # ============================================================
+# Alpine Repositories
+# ============================================================
+
+# Enable Alpine Edge testing repository for additional packages.
+
+RUN echo "https://dl-cdn.alpinelinux.org/alpine/edge/testing" \
+    >> /etc/apk/repositories
+
+# ============================================================
 # Package Installation
 # ============================================================
 
