@@ -25,13 +25,25 @@ RUN apk add --no-cache \
         logrotate \
         ffmpeg \
         icecast \
-        liquidsoap \
         gcompat \
         libstdc++ \
         procps \
         shadow \
         su-exec \
-        && update-ca-certificates
+    && update-ca-certificates
+
+# ============================================================
+# Liquidsoap Installation
+# ============================================================
+
+# Install Liquidsoap from its official Alpine repository.
+
+RUN curl -fsSL https://repo.liquidsoap.info/setup.sh \
+        -o /tmp/liquidsoap-setup.sh \
+    && sh /tmp/liquidsoap-setup.sh --channel v2.4.7 \
+    && apk add --no-cache liquidsoap \
+    && rm -f /tmp/liquidsoap-setup.sh \
+    && liquidsoap --version
 
 # ============================================================
 # SSL Certificate Compatibility
@@ -125,7 +137,6 @@ ENV HOSTNAME=localhost \
     RELAY_PW=RadioRelayPassword123! \
     ADMIN_USER=admin \
     ADMIN_PW=RadioAdminPassword123! \
-    SHOUTCAST_AUTH_HASH= \
     ICECAST_LOCATION=Unknown \
     ICECAST_ADMIN_EMAIL=admin@example.com \
     STATION_NAME="Internet Radio" \
