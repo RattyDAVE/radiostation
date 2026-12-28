@@ -9,7 +9,6 @@
         <client-timeout>30</client-timeout>
         <header-timeout>15</header-timeout>
         <source-timeout>10</source-timeout>
-        <burst-on-connect>1</burst-on-connect>
         <burst-size>65535</burst-size>
     </limits>
 
@@ -44,21 +43,15 @@
         <option name="timeout" value="15" />
     </yp-directory>
 
-    <directory>
-        <yp-url-timeout>15</yp-url-timeout>
-        <yp-url>http://icecast-yp.internet-radio.com</yp-url>
-    </directory>
-
-    <directory>
-        <yp-url-timeout>15</yp-url-timeout>
-        <yp-url>http://dir.xiph.org/cgi-bin/yp-cgi</yp-url>
-    </directory>
+    <yp-directory url="http://icecast-yp.internet-radio.com">
+        <option name="timeout" value="15" />
+    </yp-directory>
 
     <paths>
-        <basedir>/usr/share/icecast2</basedir>
+        <basedir>/usr/share/icecast</basedir>
         <logdir>/var/log/icecast2</logdir>
-        <webroot>/usr/share/icecast2/web</webroot>
-        <adminroot>/usr/share/icecast2/admin</adminroot>
+        <webroot>/usr/share/icecast/web</webroot>
+        <adminroot>/usr/share/icecast/admin</adminroot>
         <alias source="/" destination="/status.xsl"/>
     </paths>
 
