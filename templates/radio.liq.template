@@ -1,4 +1,4 @@
-settings.log.file.path := "/log/radiostation.log"
+settings.log.file.path := "/logs/radiostation.log"
 
 # ==========================================
 # STATION INFORMATION
