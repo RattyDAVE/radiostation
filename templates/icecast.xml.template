@@ -49,7 +49,8 @@
 
     <paths>
         <basedir>/usr/share/icecast</basedir>
-        <logdir>/var/log/icecast2</logdir>
+        <logdir_old>/var/log/icecast2</logdir_old>
+        <logdir>/logs</logdir>
         <webroot>/usr/share/icecast/web</webroot>
         <adminroot>/usr/share/icecast/admin</adminroot>
         <alias source="/" destination="/status.xsl"/>
