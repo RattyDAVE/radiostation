@@ -181,12 +181,12 @@ end
 # ==========================================
 
 output.icecast(
-  %mp3(bitrate=128),
-  mount="/radio-128.mp3",
+  %mp3(bitrate=64),
+  mount="/radio-64.mp3",
   host="localhost",
   port=${ICECAST_PORT},
   password="${SOURCE_PW}",
-  name="${STATION_NAME} - Standard Bitrate",
+  name="${STATION_NAME} - Low Bitrate",
   description="${STATION_DESCRIPTION}",
   genre="${STATION_GENRE}",
   url="http://${HOSTNAME}:${ICECAST_PORT}",
