@@ -55,7 +55,6 @@
 
     <paths>
         <basedir>/usr/share/icecast</basedir>
-        <logdir_old>/var/log/icecast2</logdir_old>
         <logdir>/logs</logdir>
         <webroot>/usr/share/icecast/web</webroot>
         <adminroot>/usr/share/icecast/admin</adminroot>
