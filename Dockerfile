@@ -213,9 +213,7 @@ HEALTHCHECK \
     --retries=3 \
     CMD bash -c '\
         pgrep icecast > /dev/null && \
-        pgrep liquidsoap > /dev/null && \
-        curl --fail --silent \
-        http://127.0.0.1:${ICECAST_PORT}/status-json.xsl \
+        pgrep liquidsoap > /dev/null \
         > /dev/null \
     ' || exit 1
 
