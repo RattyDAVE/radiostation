@@ -15,4 +15,4 @@ urlformat=${STATION_URL}
 publicip=${SHOUTCAST_HOST}
 publicserver=always
 
-LogFile=/logs/SHOUTcast.log
+#LogFile=/logs/SHOUTcast.log
