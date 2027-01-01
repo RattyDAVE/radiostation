@@ -23,6 +23,12 @@
 
     <listen-socket>
         <port>${ICECAST_PORT}</port>
+        <trusted-proxy>#cloudflared</trusted-proxy>
+    </listen-socket>
+
+    <!-- Cloudflare Tunnel proxy -->
+    <listen-socket id="cloudflared" type="virtual">
+        <client-address>172.16.0.1</client-address>
     </listen-socket>
 
     <fileserve>1</fileserve>
